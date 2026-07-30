@@ -1,0 +1,13 @@
+#camera-container {
+    position: relative;
+}
+
+#video,
+#landmark-canvas {
+    position: absolute;
+    inset: 0;
+}
+
+#landmark-canvas {
+    pointer-events: none;
+}
