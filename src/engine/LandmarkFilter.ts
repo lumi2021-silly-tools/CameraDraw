@@ -1,10 +1,5 @@
 import type { NormalizedLandmark } from "@mediapipe/tasks-vision";
-
-interface Point3 {
-	x: number;
-	y: number;
-	z: number;
-}
+import type { Point3 } from "../core/models";
 
 export class LandmarkFilter {
 	private previous: Point3[] | null = null;

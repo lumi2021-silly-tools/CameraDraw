@@ -2,10 +2,11 @@
     position: relative;
 }
 
-#video,
-#landmark-canvas {
+#video-canvas,
+#overlay-canvas {
     position: absolute;
     inset: 0;
+    top: 0;
 }
 
 #landmark-canvas {

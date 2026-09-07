@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>hand-tracking</title>
+    </head>
+
+    <body>
+        <h1>Debug</h1>
+        
+        <video id="video" style="display: none;"></video>
+
+        <button id="toggle-debug-mode">Debug mode</button>
+        
+        <div id="camera-container">
+            <canvas id="video-canvas"></canvas>
+            <canvas id="overlay-canvas"></canvas>
+        </div>
+
+
+        <script type="module" src="./main.ts"></script>
+    </body>
+
+</html>
