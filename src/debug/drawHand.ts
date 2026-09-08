@@ -28,7 +28,7 @@ function getHandCenter(landmarks: readonly Point3[]): Point3 {
 }
 
 export function drawHandBones(ctx: CanvasRenderingContext2D, hand: HandData) {
-    const { landmarks, handedness, orientation, gesture, fingerCount } = hand;
+    const { landmarks, handedness, orientation, gesture, fingers } = hand;
 
     ctx.strokeStyle = "#00ff88";
     ctx.fillStyle = "#ff3355";
@@ -82,5 +82,11 @@ export function drawHandBones(ctx: CanvasRenderingContext2D, hand: HandData) {
     ctx.fillText(handedness, centerPosition.x + 15, centerPosition.y);
     ctx.fillText(orientation, centerPosition.x + 15, centerPosition.y + 15);
     ctx.fillText(gesture, centerPosition.x + 15, centerPosition.y + 30);
-    ctx.fillText(fingerCount.toString(), centerPosition.x + 15, centerPosition.y + 45);
+    ctx.fillText(
+        (fingers.Thumb.extended ? "T" : '-')
+        + (fingers.Index.extended ? "I" : '-')
+        + (fingers.Middle.extended ? "M" : '-')
+        + (fingers.Ring.extended ? "R" : '-')
+        + (fingers.Pinky.extended ? "P" : '-')
+        , centerPosition.x + 15, centerPosition.y + 45);
 }

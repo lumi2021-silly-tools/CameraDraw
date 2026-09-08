@@ -1,7 +1,7 @@
 import type { FingerAngleThreshold, FingerName, GestureRule } from "../core/models";
 
 export let fingers_threshhold: Record<FingerName, FingerAngleThreshold> = {
-    Thumb: { pipClosedMax: 135, dipClosedMax: 135, pipOpenMin: 145, dipOpenMin: 145 },
+    Thumb: { pipClosedMax: 135, dipClosedMax: 135, pipOpenMin: 135, dipOpenMin: 135 },
     Index: { pipClosedMax: 140, dipClosedMax: 140, pipOpenMin: 155, dipOpenMin: 155 },
     Middle: { pipClosedMax: 140, dipClosedMax: 140, pipOpenMin: 155, dipOpenMin: 155 },
     Ring: { pipClosedMax: 140, dipClosedMax: 140, pipOpenMin: 155, dipOpenMin: 155 },
@@ -25,7 +25,7 @@ export let gesture_catalog: GestureRule[] = [
     {
         name: "closed_fist",
         fingers: { 
-            Thumb: true, Index: false, Middle: false, Ring: false, Pinky: false 
+            Thumb: false, Index: false, Middle: false, Ring: false, Pinky: false 
         },
         constraints: [
             {
@@ -36,7 +36,7 @@ export let gesture_catalog: GestureRule[] = [
                 threshold: 0.55
             }
         ]
-    },
+    },  
 
     {
         name: "thumbs_up",

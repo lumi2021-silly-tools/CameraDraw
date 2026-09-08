@@ -74,33 +74,34 @@ function getDistance2D(p1: {x: number, y: number}, p2: {x: number, y: number}) {
     return Math.sqrt(dx * dx + dy * dy);
 }
 
-let fingersData: any[] = [
-    {
+let fingersData: any = {
+    "left": {
         'Index': { lastPoint: undefined, color: "#ff0000" },
         'Middle': { lastPoint: undefined, color: "#00ff00" },
         'Ring': { lastPoint: undefined, color: "#0000ff" },
         'Pinky': { lastPoint: undefined, color: "#ffff00" },
         'Thumb': { lastPoint: undefined, color: "#ff00ff" }
     },
-    {
+    "right": {
         'Index': { lastPoint: undefined, color: "#ff0000" },
         'Middle': { lastPoint: undefined, color: "#00ff00" },
         'Ring': { lastPoint: undefined, color: "#0000ff" },
         'Pinky': { lastPoint: undefined, color: "#ffff00" },
         'Thumb': { lastPoint: undefined, color: "#ff00ff" }
     }
-];
+};
 let eraserLastPoint: {x: number, y: number} | undefined = undefined;
 let isErasingThisFrame = false;
 
 function handleDrawing(hands: HandData[]) {
     for (let i = 0; i < hands.length; i ++) {
         const hand = hands[i]; 
+        const handedness = hand.handedness;
 
         if (hand.orientation === 'palm') {
             for (const [name, finger] of Object.entries(hand.fingers)) {
                 const isUp = finger.extended;
-                const lastPoint = fingersData[i][name].lastPoint;
+                const lastPoint = fingersData[handedness][name].lastPoint;
 
                 if (isUp) {
                     const pos = toCanvasPosition(finger.tip);
@@ -113,7 +114,7 @@ function handleDrawing(hands: HandData[]) {
                         drawingContext.beginPath();
                         drawingContext.moveTo(lastPoint.x, lastPoint.y);
                         drawingContext.lineTo(pos.x, pos.y);
-                        drawingContext.strokeStyle = fingersData[i][name].color;
+                        drawingContext.strokeStyle = fingersData[handedness][name].color;
                         drawingContext.lineWidth = 6;
                         drawingContext.lineCap = "round";
                         drawingContext.stroke();
@@ -121,9 +122,9 @@ function handleDrawing(hands: HandData[]) {
                         drawingContext.restore();
                     }
 
-                    fingersData[i][name].lastPoint = pos;
+                    fingersData[handedness][name].lastPoint = pos;
                 } else {
-                    fingersData[i][name].lastPoint = undefined;
+                    fingersData[handedness][name].lastPoint = undefined;
                 }
             }
         }

@@ -40,7 +40,7 @@ export class HandTrackingEngine {
 
                 const filter = this.landmarkFilters[i];
                 const filteredLandmarks = filter.filter(landmarks);
-                const handedness = result.handedness[i][0].categoryName;
+                const handedness = result.handedness[i][0].categoryName.toLowerCase();
                 const gesture = detectGesture(filteredLandmarks, handedness);
 
                 handData.push({

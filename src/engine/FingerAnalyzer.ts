@@ -85,10 +85,11 @@ function handOrientation(landmarks: Point3[], handedness: 'left' | 'right'): "pa
 
     const crossProductZ = (v1.x * v2.y) - (v1.y * v2.x);
 
+	console.log(handedness, crossProductZ);
     if (handedness == 'right') {
-        return crossProductZ > 0 ? "palm" : "back";
+		return crossProductZ < 0 ? "palm" : "back";
     } else {
-        return crossProductZ < 0 ? "palm" : "back";
+        return crossProductZ > 0 ? "palm" : "back";
     }
 }
 
@@ -167,6 +168,8 @@ export class FingerAnalyzer {
 	}
 
 	private getThumb(): FingerData {
+		const thresholds = fingers_threshhold["Thumb"];
+
 		const mcpIndex = 1;
 		const pipIndex = 2;
 		const dipIndex = 3;
@@ -210,8 +213,8 @@ export class FingerAnalyzer {
 			tipDistanceFromWrist,
 
 			extended:
-				pipAngle > 150 &&
-				dipAngle > 150 &&
+				pipAngle > thresholds.pipOpenMin &&
+				dipAngle > thresholds.dipOpenMin &&
 				isNotCrossedOverPalm,
 
 			tip,
@@ -255,7 +258,7 @@ export function detectGesture(landmarks: Point3[], handedness: string): GestureR
     ];
     const fingerCount = activeFingersList.filter(Boolean).length;
 	const orientation = handOrientation(landmarks, handedness as 'left' | 'right');
-
+	
     for (const rule of catalog) {
         let isMatch = true;
 
